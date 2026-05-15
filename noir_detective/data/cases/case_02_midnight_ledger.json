@@ -1,0 +1,267 @@
+{
+  "id": "case_02",
+  "title": "The Midnight Ledger",
+  "intro": "Publisher Adrian Cross was stabbed in the printing room of the Herald Building. Morning edition still rolled — headline about corruption he never got to print. His assistant, rival editor, and silent partner all had access after hours.",
+  "correct_suspect_id": "nora_pike",
+  "start_scene_id": "print_floor",
+  "required_evidence": ["bloody_letter_opener", "deleted_manuscript", "partner_contract"],
+  "scenes": [
+    {
+      "id": "print_floor",
+      "name": "Herald — Print Floor",
+      "base_description": "Ink and blood share the same copper smell. Presses frozen mid-run. Cross fell between rollers, letter opener in his back.",
+      "evidence_ids": ["bloody_letter_opener", "smudged_press_card"],
+      "suspect_ids": ["jonah_reed"],
+      "connected_scenes": ["editor_suite", "archive"]
+    },
+    {
+      "id": "editor_suite",
+      "name": "Executive Editor Suite",
+      "base_description": "Mahogany and moral compromise. Cross's desk lamp still burns. Coffee cold. A rivalry trophy knocked on its side.",
+      "evidence_ids": ["deleted_manuscript", "rival_memo"],
+      "suspect_ids": ["cassius_bell"],
+      "connected_scenes": ["print_floor", "archive"]
+    },
+    {
+      "id": "archive",
+      "name": "Basement Archive",
+      "base_description": "Stacks of forgotten scandals. Fluorescent flicker. A partner's briefcase waits like it knew you'd come.",
+      "evidence_ids": ["partner_contract", "payoff_envelope"],
+      "suspect_ids": ["nora_pike"],
+      "connected_scenes": ["print_floor", "editor_suite"]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "jonah_reed",
+      "name": "Jonah Reed",
+      "role": "Assistant",
+      "personality": "Eager, wounded pride. Talks fast when scared.",
+      "alibi": "Claims he was fetching takeout for Cross at a diner three blocks away.",
+      "secrets": ["Wrote half of Cross's exposés uncredited", "Argued about byline an hour before death"],
+      "is_guilty": false
+    },
+    {
+      "id": "cassius_bell",
+      "name": "Cassius Bell",
+      "role": "Rival Editor",
+      "personality": "Arrogant, theatrical. Treats murder like bad copy.",
+      "alibi": "Says he was at a charity gala — hundreds of witnesses.",
+      "secrets": ["Cross was about to expose his plagiarism", "Sent threatening memos"],
+      "is_guilty": false
+    },
+    {
+      "id": "nora_pike",
+      "name": "Nora Pike",
+      "role": "Silent Partner",
+      "personality": "Quiet investor. Watches more than she speaks. Calculating kindness.",
+      "alibi": "Claims she was on a phone call with overseas printers until midnight.",
+      "secrets": ["Contract would cut her out after the corruption piece", "She was in the building — badge swipe proves it"],
+      "is_guilty": true
+    }
+  ],
+  "evidence": [
+    {
+      "id": "bloody_letter_opener",
+      "name": "Bloody letter opener",
+      "description": "Monogrammed N.P. Wiped partially, but engraving survives under luminal.",
+      "scene_id": "print_floor",
+      "tags": ["weapon", "forensics"],
+      "is_critical": true
+    },
+    {
+      "id": "smudged_press_card",
+      "name": "Smudged press access card",
+      "description": "Belongs to Jonah Reed. Found near presses — used recently.",
+      "scene_id": "print_floor",
+      "tags": ["access"]
+    },
+    {
+      "id": "deleted_manuscript",
+      "name": "Recovered manuscript fragment",
+      "description": "Unpublished names in a graft scheme. Nora Pike's investment firm listed.",
+      "scene_id": "editor_suite",
+      "tags": ["motive", "corruption"],
+      "is_critical": true
+    },
+    {
+      "id": "rival_memo",
+      "name": "Bell's angry memo",
+      "description": "Cassius wrote: 'I'll kill your career before you kill mine.' Hyperbole — maybe.",
+      "scene_id": "editor_suite",
+      "tags": ["threat"]
+    },
+    {
+      "id": "partner_contract",
+      "name": "Buyout contract",
+      "description": "Clause triggers if Cross dies before publication. Nora inherits controlling stake.",
+      "scene_id": "archive",
+      "tags": ["motive", "legal"],
+      "is_critical": true
+    },
+    {
+      "id": "payoff_envelope",
+      "name": "Cash envelope",
+      "description": "Unmarked bills. Fingerprint partials match unknown — not decisive alone.",
+      "scene_id": "archive",
+      "tags": ["money"]
+    }
+  ],
+  "dialogue_trees": {
+    "jonah_reed": [
+      {
+        "id": "start",
+        "speaker": "narrator",
+        "text": "Jonah Reed's hands won't stay still. Ink under his nails from the presses.",
+        "choices": [
+          {"text": "Your press card was found by the body.", "next_node": "card", "topic": "evidence", "stress_delta": 20},
+          {"text": "Where were you during the murder?", "next_node": "alibi", "topic": "alibi"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "card",
+        "speaker": "suspect",
+        "text": "I dropped it earlier! Cross sent me for coffee — ask the diner.",
+        "choices": [
+          {"text": "Cross was printing names in a graft piece.", "next_node": "story", "topic": "story"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "alibi",
+        "speaker": "suspect",
+        "text": "Diner on 5th. Waitress named Lulu. Receipt in my coat.",
+        "choices": [
+          {"text": "You fought about bylines.", "next_node": "fight", "stress_delta": 15, "reveals_secret": "Wrote half of Cross's exposés uncredited"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "story",
+        "speaker": "suspect",
+        "text": "He was going to nail Nora Pike's fund. She was in the building — I saw her badge flash.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "fight",
+        "speaker": "suspect",
+        "text": "Words, not knives. I wanted credit, not a coffin.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      }
+    ],
+    "cassius_bell": [
+      {
+        "id": "start",
+        "speaker": "narrator",
+        "text": "Cassius Bell wears alibi like cologne. Gala wristband still on his sleeve.",
+        "choices": [
+          {"text": "Your memo threatened Cross.", "next_node": "memo", "topic": "threat", "stress_delta": 10},
+          {"text": "Gala alibi — anyone vouch past midnight?", "next_node": "alibi", "topic": "alibi"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "memo",
+        "speaker": "suspect",
+        "text": "Metaphor, detective. I'm a wordsmith, not a butcher.",
+        "choices": [
+          {"text": "Cross had proof you plagiarized.", "next_node": "plagiarism", "stress_delta": 25, "reveals_secret": "Cross was about to expose his plagiarism"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "alibi",
+        "speaker": "suspect",
+        "text": "Photographers, donors, boredom. I was seen.",
+        "choices": [
+          {"text": "Nora Pike had more to lose.", "next_node": "nora", "trust_delta": 10},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "plagiarism",
+        "speaker": "suspect",
+        "text": "He had old drafts. I would've survived scandal. Murder's sloppy.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "nora",
+        "speaker": "suspect",
+        "text": "Follow the money. Partners bury publishers when shares are at stake.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      }
+    ],
+    "nora_pike": [
+      {
+        "id": "start",
+        "speaker": "narrator",
+        "text": "Nora Pike folds her hands. Her smile arrives a second late.",
+        "choices": [
+          {"text": "Your monogram was on the murder weapon.", "next_node": "weapon", "requires_evidence": "bloody_letter_opener", "stress_delta": 40},
+          {"text": "Phone alibi from midnight onward?", "next_node": "alibi", "topic": "alibi"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "weapon",
+        "speaker": "suspect",
+        "text": "That opener was a gift. Anyone could have taken it from my office.",
+        "choices": [
+          {"text": "Your buyout clause triggers on his death.", "next_node": "contract", "requires_evidence": "partner_contract", "stress_delta": 35},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "alibi",
+        "speaker": "suspect",
+        "text": "Overseas printers on the line. Logs will show the call.",
+        "choices": [
+          {"text": "Jonah saw your badge in the building.", "next_node": "badge", "stress_delta": 30},
+          {"text": "The manuscript named your fund.", "next_node": "manuscript", "requires_evidence": "deleted_manuscript", "stress_delta": 25},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "contract",
+        "speaker": "suspect",
+        "text": "Standard investment language. I gain on paper, lose in court if you rush.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "badge",
+        "speaker": "suspect",
+        "text": "I retrieved files. Legal. Not lethal.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "manuscript",
+        "speaker": "suspect",
+        "text": "He was reckless with names. I asked him to wait. He refused.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      }
+    ]
+  },
+  "endings": {
+    "perfect": "Nora Pike's empire unravels on the front page you help write. Cross gets a posthumous Pulitzer nod. You walk home at dawn, clean for once.",
+    "good": "Pike pleads manslaughter. The Herald survives. Your name stays off the scandal sheets.",
+    "bittersweet": "Correct arrest, but your wrong guesses let her lawyers delay justice a month. The story still breaks — late.",
+    "damaged": "You convicted Pike after smearing Reed and Bell in the papers. Truth wins; trust doesn't.",
+    "failed": "Pike flies to Geneva. The midnight ledger stays sealed. Cross's killers keep printing money.",
+    "default": "Ink dries. Another case file gathers dust."
+  }
+}

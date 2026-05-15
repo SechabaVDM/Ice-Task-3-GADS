@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noir Detective</title>
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" width="800" height="600" tabindex="0" aria-label="Noir Detective game"></canvas>
+    <p id="hud">
+      <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move ·
+      <kbd>E</kbd> talk to body ·
+      <kbd>1</kbd>–<kbd>4</kbd> ask ·
+      <kbd>C</kbd> type question ·
+      <kbd>Space</kbd> skip text ·
+      <kbd>Esc</kbd> close
+    </p>
+    <p id="status">Loading…</p>
+    <p id="load-error" style="display:none;color:#f88;max-width:480px;text-align:center;font-size:13px;">
+      Game files did not load. Double-click <strong>START-GAME.bat</strong> in this folder,
+      or run <code>python -m http.server 8080</code> and open
+      <a href="http://localhost:8080" style="color:#8cf">http://localhost:8080</a>
+    </p>
+  </div>
+
+  <div id="custom-input">
+    <input id="question-field" type="text" placeholder="Ask the dead…" maxlength="120" />
+    <button type="button" id="ask-btn">Ask</button>
+  </div>
+
+  <div id="overlay">
+    <div id="intro-panel">
+      <h1>NOIR DETECTIVE</h1>
+      <p id="intro-text"></p>
+      <button type="button" id="start-btn">CLICK OR PRESS ENTER TO PLAY</button>
+    </div>
+  </div>
+
+  <script src="js/world-data.js"></script>
+  <script src="js/speech-bubble.js"></script>
+  <script src="js/ollama.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

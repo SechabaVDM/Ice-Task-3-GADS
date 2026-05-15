@@ -1,0 +1,23 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Local saves (keep folder)
+noir_detective/data/saves/*
+!noir_detective/data/saves/.gitkeep
+
+# Large model files
+noir_detective/models/*.gguf
+*.gguf
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

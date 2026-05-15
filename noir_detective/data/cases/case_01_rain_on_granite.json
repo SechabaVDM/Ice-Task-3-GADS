@@ -1,0 +1,345 @@
+{
+  "id": "case_01",
+  "title": "Rain on Granite",
+  "intro": "Victor Hale, nightclub owner, was found dead in his private office above the Velvet Mirage. A single .38 round through the heart. The door was locked from inside — or so they say. Three people had keys that night: his wife, his accountant, and the singer who hated him.",
+  "correct_suspect_id": "elena_voss",
+  "start_scene_id": "office",
+  "required_evidence": ["shell_casing", "ledger_page", "love_letter"],
+  "scenes": [
+    {
+      "id": "office",
+      "name": "Hale's Office",
+      "base_description": "Leather chair soaked dark. A safe hangs open, empty. Cigarette smoke still ghosts the air. Rain hammers the window overlooking neon-soaked Alder Street.",
+      "evidence_ids": ["shell_casing", "empty_safe", "whiskey_glass"],
+      "suspect_ids": ["margot_hale"],
+      "connected_scenes": ["backstage", "accounting_room"]
+    },
+    {
+      "id": "backstage",
+      "name": "Velvet Mirage — Backstage",
+      "base_description": "Costumes smell of sweat and gardenias. A dressing mirror cracked. Someone left in a hurry — a sequined glove lies under the vanity.",
+      "evidence_ids": ["sequin_glove", "love_letter"],
+      "suspect_ids": ["elena_voss"],
+      "connected_scenes": ["office"]
+    },
+    {
+      "id": "accounting_room",
+      "name": "Club Accounting Room",
+      "base_description": "Fluorescent hum. Ledgers stacked like tombstones. A adding machine still ticks from the last calculation.",
+      "evidence_ids": ["ledger_page", "threat_note"],
+      "suspect_ids": ["silas_crowe"],
+      "connected_scenes": ["office"]
+    }
+  ],
+  "suspects": [
+    {
+      "id": "margot_hale",
+      "name": "Margot Hale",
+      "role": "Widow",
+      "personality": "Ice behind diamonds. Speaks in measured sentences. Hates being pitied.",
+      "alibi": "Claims she was in the lounge entertaining investors until the shot was heard.",
+      "secrets": ["She knew about Victor's affair", "She signed a new will last week"],
+      "is_guilty": false
+    },
+    {
+      "id": "silas_crowe",
+      "name": "Silas Crowe",
+      "role": "Accountant",
+      "personality": "Nervous, precise. Fidgets with cufflinks. Defensive about numbers.",
+      "alibi": "Says he was reconciling books alone in the accounting room.",
+      "secrets": ["Embezzled forty thousand", "Victor discovered it yesterday"],
+      "is_guilty": false
+    },
+    {
+      "id": "elena_voss",
+      "name": "Elena Voss",
+      "role": "Headline Singer",
+      "personality": "Magnetic, volatile. Laughs too loud. Eyes that calculate exits.",
+      "alibi": "Insists she left the club at eleven after her set.",
+      "secrets": ["Still had a backstage key", "Planned to run with Victor then learned he betrayed her"],
+      "is_guilty": true
+    }
+  ],
+  "evidence": [
+    {
+      "id": "shell_casing",
+      "name": ".38 shell casing",
+      "description": "Brass still warm when you arrived. Fired from a snub-nose revolver. No prints.",
+      "scene_id": "office",
+      "tags": ["ballistics", "murder weapon"],
+      "is_critical": true
+    },
+    {
+      "id": "empty_safe",
+      "name": "Empty wall safe",
+      "description": "Dial scratched. Whatever was inside walked out before death or during.",
+      "scene_id": "office",
+      "tags": ["motive", "theft"]
+    },
+    {
+      "id": "whiskey_glass",
+      "name": "Crystal whiskey glass",
+      "description": "Lipstick on the rim — deep red, not Margot's pale rose shade.",
+      "scene_id": "office",
+      "tags": ["trace", "visitor"]
+    },
+    {
+      "id": "sequin_glove",
+      "name": "Sequined glove",
+      "description": "Stage-left wardrobe tag. Size six. Torn clasp as if yanked off.",
+      "scene_id": "backstage",
+      "tags": ["clothing", "backstage"]
+    },
+    {
+      "id": "love_letter",
+      "name": "Burned love letter",
+      "description": "Partial text: '...meet me after your wife leaves. The key still works. — E.'",
+      "scene_id": "backstage",
+      "tags": ["affair", "motive"],
+      "is_critical": true
+    },
+    {
+      "id": "ledger_page",
+      "name": "Ledger anomaly page",
+      "description": "Forty thousand missing, routed through a shell vendor. Victor annotated: 'Talk Monday.'",
+      "scene_id": "accounting_room",
+      "tags": ["finance", "motive"],
+      "is_critical": true
+    },
+    {
+      "id": "threat_note",
+      "name": "Anonymous threat",
+      "description": "Typed note: 'Pay back what you stole or everyone learns.' Not necessarily from the killer.",
+      "scene_id": "accounting_room",
+      "tags": ["blackmail"]
+    }
+  ],
+  "dialogue_trees": {
+    "margot_hale": [
+      {
+        "id": "start",
+        "speaker": "narrator",
+        "text": "Margot Hale doesn't cry. She adjusts a diamond bracelet and waits for your first question.",
+        "choices": [
+          {"text": "Where were you when the shot fired?", "next_node": "alibi", "topic": "alibi"},
+          {"text": "Your husband had enemies. Who hated him most?", "next_node": "enemies", "topic": "enemies"},
+          {"text": "Did you know about Elena Voss?", "next_node": "affair", "topic": "affair", "stress_delta": 10}
+        ]
+      },
+      {
+        "id": "alibi",
+        "speaker": "suspect",
+        "text": "The lounge. Champagne and lies for investors. Ask the bartender — I was visible.",
+        "choices": [
+          {"text": "The bartender says you slipped away for ten minutes.", "next_node": "pressure", "stress_delta": 20, "topic": "alibi_hole"},
+          {"text": "We'll verify. Tell me about the open safe.", "next_node": "safe", "topic": "safe"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "enemies",
+        "speaker": "suspect",
+        "text": "Silas cooked the books. Elena cooked Victor's head. Pick your poison.",
+        "choices": [
+          {"text": "Convenient. You gain from his will.", "next_node": "will", "stress_delta": 15},
+          {"text": "Show me proof of Silas embezzling.", "next_node": "tip_silas", "trust_delta": 10, "reveals_secret": "She knew about Victor's affair"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "affair",
+        "speaker": "suspect",
+        "text": "I know every song that woman sings. I didn't need a detective to tell me.",
+        "choices": [
+          {"text": "Did she have a key to his office?", "next_node": "key_tip", "reveals_secret": "She signed a new will last week"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "pressure",
+        "speaker": "suspect",
+        "text": "Ten minutes to powder my nose isn't murder, detective.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "safe",
+        "speaker": "suspect",
+        "text": "Jewelry for insurance. Victor moved things — ask whoever slept with him last.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "will",
+        "speaker": "suspect",
+        "text": "I signed papers because he asked. Don't hang me for his sins.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "tip_silas",
+        "speaker": "suspect",
+        "text": "Check the accounting room. Numbers don't lie — men do.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "key_tip",
+        "speaker": "suspect",
+        "text": "She still had backstage access. Victor never took keys back from anyone he loved.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      }
+    ],
+    "silas_crowe": [
+      {
+        "id": "start",
+        "speaker": "narrator",
+        "text": "Silas Crowe's cufflinks click like a countdown. He offers you coffee you won't drink.",
+        "choices": [
+          {"text": "Explain the forty thousand missing from the ledgers.", "next_node": "embezzle", "topic": "money", "stress_delta": 25},
+          {"text": "Alibi for eleven-thirty PM.", "next_node": "alibi", "topic": "alibi"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "embezzle",
+        "speaker": "suspect",
+        "text": "It's a timing error. Reversible. Victor was going to listen Monday.",
+        "choices": [
+          {"text": "Victor annotated 'Talk Monday.' You were scared.", "next_node": "scared", "requires_evidence": "ledger_page", "stress_delta": 30},
+          {"text": "Who else had motive?", "next_node": "deflect", "trust_delta": 5},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "alibi",
+        "speaker": "suspect",
+        "text": "Here. Alone. The adding machine was running — time-stamped receipts in the tray.",
+        "choices": [
+          {"text": "Anyone confirm?", "next_node": "alone", "stress_delta": 10},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "scared",
+        "speaker": "suspect",
+        "text": "I didn't kill him! I needed time. Elena was upstairs — I heard her heels.",
+        "choices": [
+          {"text": "You're saying Elena went to his office?", "next_node": "elena_tip", "reveals_secret": "Embezzled forty thousand"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "deflect",
+        "speaker": "suspect",
+        "text": "Elena wanted out. Victor promised her the Mirage. Then he laughed.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "alone",
+        "speaker": "suspect",
+        "text": "No witnesses. Story of my life.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "elena_tip",
+        "speaker": "suspect",
+        "text": "Check the lipstick on his glass. Not Margot's shade.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      }
+    ],
+    "elena_voss": [
+      {
+        "id": "start",
+        "speaker": "narrator",
+        "text": "Elena Voss smokes like the night owes her money. She doesn't stand when you enter.",
+        "choices": [
+          {"text": "You left the club at eleven. Prove it.", "next_node": "alibi", "topic": "alibi", "stress_delta": 15},
+          {"text": "Victor was going to leave you high and dry.", "next_node": "betrayal", "topic": "motive", "stress_delta": 20},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "alibi",
+        "speaker": "suspect",
+        "text": "Cab receipt in my purse. Driver's name is Tony. I was gone.",
+        "choices": [
+          {"text": "Silas heard your heels upstairs later.", "next_node": "caught", "stress_delta": 25, "topic": "alibi_hole"},
+          {"text": "This letter mentions a key still working.", "next_node": "letter", "requires_evidence": "love_letter", "stress_delta": 35},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "betrayal",
+        "speaker": "suspect",
+        "text": "He promised me the Mirage. Then he laughed. Men like Victor only promise.",
+        "choices": [
+          {"text": "The glove backstage — yours?", "next_node": "glove", "requires_evidence": "sequin_glove", "stress_delta": 20},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "caught",
+        "speaker": "suspect",
+        "text": "Silas would say anything to save his neck. He's the thief, not me.",
+        "choices": [
+          {"text": "The shell casing says someone was in that office.", "next_node": "casing", "requires_evidence": "shell_casing", "stress_delta": 40},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "letter",
+        "speaker": "suspect",
+        "text": "Old poetry. Means nothing now that he's cold.",
+        "choices": [
+          {"text": "Your lipstick on his glass says otherwise.", "next_node": "lipstick", "requires_evidence": "whiskey_glass", "stress_delta": 30, "reveals_secret": "Planned to run with Victor then learned he betrayed her"},
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "glove",
+        "speaker": "suspect",
+        "text": "Everyone wears sequins in this club.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "casing",
+        "speaker": "suspect",
+        "text": "I wasn't there. You need more than brass and suspicion.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      },
+      {
+        "id": "lipstick",
+        "speaker": "suspect",
+        "text": "I visited. Talked. Left. He was alive when I walked out.",
+        "choices": [
+          {"text": "End interview", "next_node": "", "is_exit": true}
+        ]
+      }
+    ]
+  },
+  "endings": {
+    "perfect": "The district attorney buys your case in one sitting. Elena Voss sings her last song behind bars. The Velvet Mirage closes. You keep your badge and lose another piece of your soul.",
+    "good": "Elena folds on the stand. The jury takes four hours. You get a handshake from the captain and a bottle of cheap rye.",
+    "bittersweet": "Right killer, messy path. The press asks why you accused innocents first. You solve it, but the mayor wants your partner next time.",
+    "damaged": "You got her, but two wrong accusations nearly sunk the case. Elena's lawyer paints you as reckless. She still falls — but so does your reputation.",
+    "failed": "Elena disappears on a northbound train. Silas takes a plea on embezzlement. Victor Hale stays dead, and the city keeps chewing up detectives like you.",
+    "default": "Case closed. The rain doesn't stop."
+  }
+}

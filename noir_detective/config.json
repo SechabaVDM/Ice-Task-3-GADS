@@ -1,0 +1,11 @@
+{
+  "model_path": "models/your-model.gguf",
+  "n_ctx": 4096,
+  "n_gpu_layers": 0,
+  "temperature": 0.75,
+  "max_tokens": 256,
+  "use_ai": true,
+  "saves_directory": "data/saves",
+  "ollama_model": "llama3.2",
+  "ollama_url": "http://localhost:11434/api/generate"
+}
